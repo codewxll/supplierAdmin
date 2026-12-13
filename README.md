@@ -12,13 +12,42 @@ npm install
 npm run dev
 ```
 
-浏览器打开 http://127.0.0.1:3000/ 。生产构建使用 `npm run build`。
+浏览器打开 http://127.0.0.1:3000/ ，未登录时自动跳转到登录页。生产构建使用 `npm run build`。
+
+### 演示账号
+
+| 账号 | 密码 | 角色 | 数据范围 |
+|---|---|---|---|
+| admin | 123456 | 管理员 | 全部供应商 |
+| zhangmin | 123456 | 成员 | 仅本人录入（张敏） |
+| liqiang | 123456 | 成员 | 仅本人录入（李强） |
+
+登录页提供一键填充按钮。登录态保存在浏览器 localStorage，刷新后保持。
+
+## 功能结构
+
+- `/login`：登录页（演示账号快捷填充）
+- `/dashboard`：工作台（统计卡片、最近录入、快捷入口）
+- `/supplier/list`：供应商列表（组合筛选 + Table + 详情抽屉，成员按录入人过滤）
+- `/profile`：个人中心（资料编辑、账号信息、退出登录）
+- 主框架：可折叠侧边栏 + 顶部导航栏（面包屑、通知、个人中心菜单）
 
 ## 文件结构
 ```
 src/
-├── pages/Supplier/List.jsx    # 列表页（组合筛选 + Table + 详情抽屉）
-├── services/supplier.ts       # 接口层（USE_MOCK 开关，可无缝切后端）
+├── main.jsx                   # 入口：路由、鉴权、中文语言包
+├── global.css                 # 登录页与主框架样式
+├── context/AuthContext.jsx    # 登录态上下文
+├── components/ProtectedRoute.jsx # 路由守卫
+├── layouts/MainLayout.jsx     # 侧边栏 + 顶栏 + 个人中心
+├── pages/
+│   ├── Login/                 # 登录页
+│   ├── Dashboard/             # 工作台
+│   ├── Supplier/List.jsx      # 列表页（组合筛选 + Table + 详情抽屉）
+│   └── Profile/               # 个人中心
+├── services/
+│   ├── auth.js                # mock 登录服务
+│   └── supplier.ts            # 接口层（USE_MOCK 开关，可无缝切后端）
 mock/
 └── supplierData.ts            # 28 条演示数据
 ```

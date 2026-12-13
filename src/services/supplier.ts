@@ -5,7 +5,7 @@ import mockData from '../../mock/supplierData'
 
 // ---------- 组合筛选（7 条件 AND）----------
 function applyFilters(list, params) {
-  const { name, contact, quality, priceLevel, status, dateFrom, dateTo } = params
+  const { name, contact, quality, priceLevel, status, dateFrom, dateTo, createdBy } = params
   return list.filter(i =>
     (!name || i.name.includes(name)) &&
     (!contact || i.contact.includes(contact)) &&
@@ -13,7 +13,8 @@ function applyFilters(list, params) {
     (!priceLevel || i.priceLevel === priceLevel) &&
     (!status || i.status === status) &&
     (!dateFrom || i.createdAt.slice(0, 10) >= dateFrom) &&
-    (!dateTo || i.createdAt.slice(0, 10) <= dateTo)
+    (!dateTo || i.createdAt.slice(0, 10) <= dateTo) &&
+    (!createdBy || i.createdBy === createdBy)
   )
 }
 

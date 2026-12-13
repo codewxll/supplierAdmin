@@ -7,6 +7,7 @@ import {
 } from 'antd'
 import { SearchOutlined, ReloadOutlined, EyeOutlined } from '@ant-design/icons'
 import { querySupplierList, querySupplierDetail } from '@/services/supplier'
+import { useAuth } from '@/context/AuthContext'
 
 const { RangePicker } = DatePicker
 const { Option } = Select
@@ -16,6 +17,8 @@ const PRICE_COLOR = { '高': 'red', '适中': 'blue', '低': 'default' }
 const STATUS_COLOR = { '合作中': 'success', '待评估': 'warning', '已暂停': 'default' }
 
 export default function SupplierList() {
+  const { user } = useAuth()
+  const isMember = user?.role === 'member'
   const [form] = Form.useForm()
   const [data, setData] = useState([])
   const [total, setTotal] = useState(0)
@@ -36,7 +39,9 @@ export default function SupplierList() {
     }
   }
 
-  useEffect(() => { fetchData(query) }, [query])
+  useEffect(() => {
+    fetchData({ ...query, createdBy: isMember ? user.createdBy : undefined })
+  }, [query, isMember, user])
 
   const onSearch = () => {
     const values = form.getFieldsValue()
@@ -140,7 +145,7 @@ export default function SupplierList() {
       </Card>
 
       {/* 表格 */}
-      <Card bordered={false} title={`供应商列表（共 ${total} 条）`}>
+      <Card bordered={false} title={`供应商列表（共 ${total} 条）${isMember ? ' · 仅本人录入' : ''}`}>
         <Table
           rowKey="id"
           columns={columns}
